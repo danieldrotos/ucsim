@@ -87,37 +87,37 @@ cl_pca::added_to_uc(void)
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCCF4,
 					      0x0033, false, false,
-					      "PCA module #4", 5));
+					      "PCA module #4", 5, NULL));
   is->init();
   uc->it_sources->add_at(4, is= new cl_it_src(uc, bmEC,
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCCF3,
 					      0x0033, false, false,
-					      "PCA module #3", 5));
+					      "PCA module #3", 5, NULL));
   is->init();
   uc->it_sources->add_at(4, is= new cl_it_src(uc, bmEC,
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCCF2,
 					      0x0033, false, false,
-					      "PCA module #2", 5));
+					      "PCA module #2", 5, NULL));
   is->init();
   uc->it_sources->add_at(4, is= new cl_it_src(uc, bmEC,
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCCF1,
 					      0x0033, false, false,
-					      "PCA module #1", 5));
+					      "PCA module #1", 5, NULL));
   is->init();
   uc->it_sources->add_at(4, is= new cl_it_src(uc, bmEC,
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCCF0,
 					      0x0033, false, false,
-					      "PCA module #0", 5));
+					      "PCA module #0", 5, NULL));
   is->init();
   uc->it_sources->add_at(4, is= new cl_it_src(uc, bmEC,
 					      sfr->get_cell(IE), bmEC,
 					      sfr->get_cell(CCON), bmCF,
 					      0x0033, false, false,
-					      "PCA counter", 5));
+					      "PCA counter", 5, NULL));
   is->init();
 }
 

@@ -128,7 +128,7 @@ cl_timer0::added_to_uc(void)
 					    sfr->get_cell(IE), bmET0,
 					    sfr->get_cell(TCON), bmTF0,
 					    0x000b, true, false,
-					    "timer #0", 2));
+					    "timer #0", 2, NULL));
       is->init();
     }
   else if (id == 1)
@@ -137,7 +137,7 @@ cl_timer0::added_to_uc(void)
 					    sfr->get_cell(IE), bmET1,
 					    sfr->get_cell(TCON), bmTF1,
 					    0x001b, true, false,
-					    "timer #1", 4));
+					    "timer #1", 4, NULL));
       is->init();
     }
 }

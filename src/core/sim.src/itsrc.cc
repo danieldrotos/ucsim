@@ -54,7 +54,8 @@ cl_it_src::cl_it_src(cl_uc  *Iuc,
 		     bool   Iclr_bit,
 		     bool   Iindirect,
 		     const  char *Iname,
-		     int    apoll_priority):
+		     int    apoll_priority,
+		     class cl_hw *aperiph):
 	  /*cl_base()*/
 	  cl_hw(Iuc, HW_INTERRUPT, 100+Inuof, chars("", "itsrc_%d", Inuof))
 {
@@ -77,6 +78,7 @@ cl_it_src::cl_it_src(cl_uc  *Iuc,
     set_name("unknown");
   active= true;
   parent= NULL;
+  periph= aperiph;
 }
 
 cl_it_src::~cl_it_src(void) {}
@@ -176,6 +178,14 @@ cl_it_src::clear(void)
       else
         src_cell->write(src_cell->get() | src_mask);
     }
+}
+
+int
+cl_it_src::priority(void)
+{
+  if (periph)
+    return periph->priority_of(this);
+  return uc->priority_of(nuof);
 }
 
 void

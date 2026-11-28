@@ -74,13 +74,13 @@ cl_interrupt::added_to_uc(void)
 					sfr->get_cell(IE), bmEX0,
 					sfr->get_cell(TCON), bmIE0,
 					0x0003, true, false,
-					"external #0", 1));
+					"external #0", 1, NULL));
   is->init();
   uc->it_sources->add(is= new cl_it_src(uc, bmEX1,
 					sfr->get_cell(IE), bmEX1,
 					sfr->get_cell(TCON), bmIE1,
 					0x0013, true, false,
-					"external #1", 3));
+					"external #1", 3, NULL));
   is->init();
 }
 

@@ -118,7 +118,8 @@ cl_pia::init(void)
 			cra, 0x80,
 			0, false, false,
 			pn+"CA1",
-			0);
+			0,
+			NULL);
   is_ca1->init();
   is_ca1->set_ie_value(1);
   is_ca1->set_parent(uc->search_it_src('i'));
@@ -128,7 +129,8 @@ cl_pia::init(void)
 			cra, 0x40,
 			0, false, false,
 			pn+"CA2",
-			0);
+			0,
+			NULL);
   is_ca2->init();
   is_ca2->set_ie_value(0x08);
   is_ca2->set_parent(uc->search_it_src('i'));
@@ -138,7 +140,8 @@ cl_pia::init(void)
 			crb, 0x80,
 			0, false, false,
 			pn+"CB1",
-			0);
+			0,
+			NULL);
   is_cb1->init();
   is_cb1->set_ie_value(1);
   is_cb1->set_parent(uc->search_it_src('i'));
@@ -148,7 +151,8 @@ cl_pia::init(void)
 			crb, 0x40,
 			0, false, false,
 			pn+"CB2",
-			0);
+			0,
+			NULL);
   is_cb2->init();
   is_cb2->set_parent(uc->search_it_src('i'));
   is_cb2->set_ie_value(0x08);

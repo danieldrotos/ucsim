@@ -185,7 +185,8 @@ cl_i8048::make_irq_sources(void)
       false, //clr
       false, // indirect
       "External", // name
-      1 // poll_priority
+      1, // poll_priority
+      NULL // peripheral of source
       ));
   is->init();
   is->src_value= 0; // External is low level
@@ -200,7 +201,8 @@ cl_i8048::make_irq_sources(void)
       true, //clr
       false, // indirect
       "Timer", // name
-      2 // poll_priority
+      2, // poll_priority
+      NULL // peripheral of source
       ));
   is->init();
 }

@@ -1821,7 +1821,7 @@ cl_51core::do_interrupt(void)
 	  is->enabled() &&
 	  is->pending())
 	{
-	  int pr= priority_of(is->ie_mask);
+	  int pr= is->priority();//_of(is->ie_mask);
 	  if (il->level >= 0 &&
 	      pr <= il->level)
 	    continue;

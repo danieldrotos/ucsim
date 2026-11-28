@@ -434,7 +434,7 @@ public:
   virtual int inst_unknown(t_mem code);
 
   virtual int do_interrupt(void);
-  virtual int priority_of(uchar nuof_it) {return(0);}
+  virtual int priority_of(uchar nuof_it) { return 0; }
   virtual int priority_main() { return 0; }
   virtual int accept_it(class it_level *il);
   virtual bool it_enabled(void) { return false; }

@@ -167,7 +167,8 @@ cl_m6800::mk_hw_elements(void)
 			 true,
 			 true,
 			 "Interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_irq->set_cid('i');
   src_irq->init();
   src_irq->set_ie_value(0);
@@ -181,7 +182,8 @@ cl_m6800::mk_hw_elements(void)
 			 true,
 			 true,
 			 "Non-maskable interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_nmi->set_cid('n');
   src_nmi->init();
   it_sources->add(src_nmi);
@@ -194,7 +196,8 @@ cl_m6800::mk_hw_elements(void)
 			 true,
 			 true,
 			 "SWI",
-			 0);
+			 0,
+			 NULL);
   src_swi->set_cid('s');
   src_swi->init();
   it_sources->add(src_swi);

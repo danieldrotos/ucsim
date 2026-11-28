@@ -99,7 +99,8 @@ cl_cia::init(void)
 		      r_sr, 2,
 		      0, false, false,
 		      pn+"tx",
-		      0);
+		      0,
+		      NULL);
   is_t->set_ie_value(0x20);
   is_t->init();
   is_t->set_parent(uc->search_it_src('i'));
@@ -109,7 +110,8 @@ cl_cia::init(void)
 		      r_sr, 1,
 		      0, false, false,
 		      pn+"rx",
-		      0);
+		      0,
+		      NULL);
   is_r->init();
   is_r->set_ie_value(0x80);
   is_r->set_parent(uc->search_it_src('i'));

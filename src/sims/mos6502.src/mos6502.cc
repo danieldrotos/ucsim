@@ -195,7 +195,8 @@ cl_mos6502::mk_hw_elements(void)
 			 h->cfg_cell(m65_irq), 1,
 			 IRQ_AT, false, true,
 			 "Interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_irq->set_cid('i');
   src_irq->set_ie_value(0);
   src_irq->init();
@@ -207,7 +208,8 @@ cl_mos6502::mk_hw_elements(void)
 			 h->cfg_cell(m65_nmi), 1,
 			 NMI_AT, false, true,
 			 "Non-maskable interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_nmi->set_cid('n');
   src_nmi->set_nmi(true);
   src_nmi->init();
@@ -219,7 +221,8 @@ cl_mos6502::mk_hw_elements(void)
 			 h->cfg_cell(m65_brk), 1,
 			 IRQ_AT, true, true,
 			 "BRK",
-			 0);
+			 0,
+			 NULL);
   src_brk->set_cid('b');
   src_brk->init();
   src_brk->set_nmi(true);

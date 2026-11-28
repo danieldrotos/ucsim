@@ -68,13 +68,13 @@ cl_timer2::added_to_uc(void)
 					sfr->get_cell(IE), bmET2,
 					sfr->get_cell(T2CON), bmTF2,
 					0x002b, false, false,
-					"timer #2 TF2", 7));
+					"timer #2 TF2", 7, NULL));
   is->init();
   exf2it= new cl_it_src(uc, bmET2,
 			sfr->get_cell(IE), bmET2,
 			sfr->get_cell(T2CON), bmEXF2,
 			0x002b, false, false,
-			"timer #2 EXF2", 7);
+			"timer #2 EXF2", 7, NULL);
   exf2it->init();
   uc->it_sources->add(exf2it);
 }

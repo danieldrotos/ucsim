@@ -84,7 +84,8 @@ cl_i8041::make_irq_sources()
       false, //clr
       false, // indirect
       "External", // name
-      1 // poll_priority
+      1, // poll_priority
+      NULL
       ));
   is->init();
 
@@ -98,7 +99,8 @@ cl_i8041::make_irq_sources()
       true, //clr
       false, // indirect
       "Timer", // name
-      2 // poll_priority
+      2, // poll_priority
+      NULL
       ));
   is->init();
 }

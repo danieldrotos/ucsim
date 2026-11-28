@@ -155,7 +155,8 @@ cl_m6809::mk_hw_elements(void)
 			 false,
 			 true,
 			 "Interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_irq->set_cid('i');
   src_irq->set_ie_value(0);
   src_irq->init();
@@ -169,7 +170,8 @@ cl_m6809::mk_hw_elements(void)
 			  false,
 			  true,
 			  "Fast interrupt request",
-			  0);
+			  0,
+			  NULL);
   src_firq->set_cid('f');
   src_firq->init();
   it_sources->add(src_firq);
@@ -182,7 +184,8 @@ cl_m6809::mk_hw_elements(void)
 			 false,
 			 true,
 			 "Non-maskable interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_nmi->set_cid('n');
   src_nmi->set_nmi(true);
   src_nmi->init();

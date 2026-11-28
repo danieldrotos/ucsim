@@ -3381,7 +3381,7 @@ cl_uc::do_interrupt(void)
       bool P= is->pending();
       if (A && E && P)
 	{
-	  int pr= priority_of(is->nuof);
+	  int pr= is->priority();//_of(is->nuof);
 	  int ap;
 	  irq= true;
 	  if (il &&

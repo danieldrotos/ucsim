@@ -112,7 +112,9 @@ cl_stm8::init(void)
 			  (cl_memory_cell*)NULL, (t_mem)0,
 			  (t_addr)0x8004,
 			  false, false,
-			  "trap", 0);
+			  "trap",
+			  0,
+			  NULL);
   trap_src->init();
   return(0);
 }
