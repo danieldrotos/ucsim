@@ -38,13 +38,11 @@ cl_timer::cl_timer(class cl_uc *auc, t_addr the_addr, const char *aname):
 }
 
 /*
-  // Bug in compare address?? Should it be 6?
-  
   // Timer 0
   localparam TIMER0_CONFIG_ADDR = TIMER0ADDRBASE + 0;
   localparam TIMER0_COUNTER_ADDR = TIMER0ADDRBASE + 2;
   localparam TIMER0_RELOAD_ADDR = TIMER0ADDRBASE + 4;
-  localparam TIMER0_COMPARE_ADDR = TIMER0ADDRBASE + 5;
+  localparam TIMER0_COMPARE_ADDR = TIMER0ADDRBASE + 6;
 	
   logic [7:0] timer0_config_dread;
   logic [15:0] timer0_counter_dread, timer0_reload_dread, timer0_compare_dread;
