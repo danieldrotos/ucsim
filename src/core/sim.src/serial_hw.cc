@@ -462,9 +462,7 @@ cl_serial_hw::conf_op(cl_memory_cell *cell, t_addr addr, t_mem *val)
       break;
     case serconf_check_often:
       if (val)
-	{
-	  cell->set(*val?1:0);
-	}
+	cell->set(*val?1:0);
       break;
     case serconf_escape:
       if (val)
@@ -641,10 +639,10 @@ bool
 cl_serial_hw::proc_input(void)
 {
   int c;
-  char esc= (char)cfg_get(serconf_escape);
+  //char esc= (char)cfg_get(serconf_escape);
   class cl_f *fin, *fout;
-  int flw= cfg_get(serconf_flowctrl);
-  int able= cfg_get(serconf_able_receive);
+  //int flw= cfg_get(serconf_flowctrl);
+  //int able= cfg_get(serconf_able_receive);
 
   fin= io->get_fin();
   fout= io->get_fout();
