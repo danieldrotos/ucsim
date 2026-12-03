@@ -839,7 +839,7 @@ cl_rxk::inst_unknown(t_mem code)
 void
 cl_rxk::do_extra_hw(int cycles)
 {
-  hw8msg->write(rxkhw_perclk, cycles);
+  //hw8msg->write(rxkhw_perclk, cycles);
 }
 
 u8_t
