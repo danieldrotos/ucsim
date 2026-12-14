@@ -1275,7 +1275,7 @@ t_mem pmon[]= {
 0x0000f4f4, 0x0400f48d, /* 0400f48d //C 0f4f4  1531 call	str_cmp_eq */
 0x0000f4f5, 0x0f3d0000, /* 0f3d0000 //C 0f4f5  1532 pop	r3 */
 0x0000f4f6, 0x00e00100, /* 00e00100 //C 0f4f6  1533 mov	lr,r1 */
-0x0000f4f7, 0x01e40001, /* 01e40001 //C 0f4f7  1534 inc	lr */
+0x0000f4f7, 0x01ea0001, /* 01ea0001 //C 0f4f7  1534 plus	lr,1 */
 0x0000f4f8, 0x0f1d0000, /* 0f1d0000 //C 0f4f8  1535 pop	r1 */
 0x0000f4f9, 0x00f00e00, /* 00f00e00 //C 0f4f9  1536 ret */
 0x0000f4fa, 0x0ded0000, /* 0ded0000 //C 0f4fa  1543 push	lr */
