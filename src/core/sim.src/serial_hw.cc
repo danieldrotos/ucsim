@@ -96,6 +96,8 @@ cl_serial_hw::init(void)
   cs.format("serial%d_raw", id);
   serial_raw_option= new cl_optref(this, cs.c_str());
   serial_raw_option->get_value(&is_raw);
+  cs.format("serial%d_go", id);
+  serial_go_option= new cl_optref(this, cs.c_str());
   
   cs.format("serial%d_port", id);
   serial_port_option= new cl_optref(this, cs.c_str());
@@ -892,14 +894,20 @@ int
 cl_serial_listener::proc_input(class cl_cmdset *cmdset)
 {
   class cl_f *i, *o;
-  bool raw= false;
+  //bool raw= false;
 
-  serial_hw->serial_raw_option->get_value(&raw);
+  //serial_hw->serial_raw_option->get_value(&raw);
   switch (sl_for)
     {
     case sl_io:
       srv_accept(fin, &i, &o);
       serial_hw->new_io(i, o);
+      {
+	bool is_go= false;
+	serial_hw->serial_go_option->get_value(&is_go);
+	if (is_go)
+	  application->sim->start(NULL, -1);
+      }
       break;
     case sl_i:
       srv_accept(fin, &i, NULL);

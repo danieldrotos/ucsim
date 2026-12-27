@@ -461,6 +461,7 @@ enum {
   SOPT_IPORT,
   SOPT_OPORT,
   SOPT_RAW,
+  SOPT_GO,
   SOPT_ERROR
 };
 
@@ -473,6 +474,7 @@ static const char *S_opts[]= {
   /*[SOPT_IPORT]=*/	"iport",
   /*[SOPT_OPORT]=*/	"oport",
   /*[SOPT_RAW]=*/	"raw",
+  /*[SOPT_GO]=*/	"go",
   NULL
 };
 
@@ -795,12 +797,12 @@ cl_app::proc_arguments(int argc, char *argv[])
 	{
 	  char *iname= NULL, *oname= NULL;
 	  int uart=0, port=0, iport= 0, oport= 0, so;
-	  bool ifirst= false, raw= false;
+	  bool ifirst= false, raw= false, go= false;
 	  subopts= optarg;
 	  while (*subopts != '\0')
 	    {
 	      so= get_sub_opt(&subopts, S_opts, &value);
-	      if (so != SOPT_RAW)
+	      if ((so != SOPT_RAW) && (so != SOPT_GO))
 		{
 		  if ((value == NULL) ||
 		      (*value == 0))
@@ -812,8 +814,11 @@ cl_app::proc_arguments(int argc, char *argv[])
 		  fprintf(stderr, "No value for -S suboption\n");
 		  //exit(1);
 		  break;
+		case SOPT_GO:
+		  go= true;
+		  break;
 		case SOPT_RAW:
-		  raw= 1;
+		  raw= true;
 		  break;
 		case SOPT_IN:
 		  iname= value;
@@ -851,107 +856,112 @@ cl_app::proc_arguments(int argc, char *argv[])
 	    }
 	  else
 	    {
-	      char *s, *h;
+	      chars s, h;
 	      class cl_option *o;
-	      s= format_string("serial%d_raw", uart);
+	      
+	      s.format("serial%d_raw", uart);
 	      if ((o= options->get_option(s)) == NULL)
 		{
-		  h= format_string("Use raw communication on uart%d files", uart);
+		  h.format("Use raw communication on uart%d files", uart);
 		  o= new cl_bool_option(this, s, h);
 		  o->init();
 		  o->hide();
 		  options->add(o);
-		  free(h);
 		}
 	      options->set_value(s, this, raw);
-	      free(s);
-	      s= format_string("serial%d_ifirst", uart);
+
+	      s.format("serial%d_go", uart);
 	      if ((o= options->get_option(s)) == NULL)
 		{
-		  h= format_string("Open input file for uart%d first", uart);
+		  h.format("Start simulation when uart%d connected", uart);
 		  o= new cl_bool_option(this, s, h);
 		  o->init();
 		  o->hide();
 		  options->add(o);
-		  free(h);
+		}
+	      options->set_value(s, this, go);
+
+	      s.format("serial%d_ifirst", uart);
+	      if ((o= options->get_option(s)) == NULL)
+		{
+		  h.format("Open input file for uart%d first", uart);
+		  o= new cl_bool_option(this, s, h);
+		  o->init();
+		  o->hide();
+		  options->add(o);
 		}
 	      options->set_value(s, this, ifirst);
-	      free(s);
+
 	      if (iname)
 		{
-		  s= format_string("serial%d_in_file", uart);
+		  s.format("serial%d_in_file", uart);
 		  if ((o= options->get_option(s)) == NULL)
 		    {
-		      h= format_string("Input file for serial line uart%d (-S)", uart);
+		      h.format("Input file for serial line uart%d (-S)", uart);
 		      o= new cl_pointer_option(this, s, h);
 		      o->init();
 		      o->hide();
 		      options->add(o);
-		      free(h);
 		    }
 		  options->set_value(s, this, /*(void*)Ser_in*/iname);
-		  free(s);
 		}
+
 	      if (oname)
 		{
-		  s= format_string("serial%d_out_file", uart);
+		  s.format("serial%d_out_file", uart);
 		  if ((o= options->get_option(s)) == NULL)
 		    {
-		      h= format_string("Output file for serial line uart%d (-S)", uart);
+		      h.format("Output file for serial line uart%d (-S)", uart);
 		      o= new cl_pointer_option(this, s, h);
 		      o->init();
 		      o->hide();
 		      options->add(o);
-		      free(h);
 		    }
 		  options->set_value(s, this, /*(void*)Ser_out*/oname);
-		  free(s);
 		}
+
 	      if (port > 0)
 		{
-		  s= format_string("serial%d_port", uart);
+		  s.format("serial%d_port", uart);
 		  if ((o= options->get_option(s)) == NULL)
 		    {
-		      h= format_string("Use localhost:port for serial line uart%d (-S)", uart);
+		      h.format("Use localhost:port for serial line uart%d (-S)", uart);
 		      o= new cl_number_option(this, s, h);
 		      o->init();
 		      o->hide();
 		      options->add(o);
-		      free(h);
 		    }
 		  options->set_value(s, this, (long)port);
-		  free(s);
 		}
+
 	      if (iport > 0)
 		{
-		  s= format_string("serial%d_iport", uart);
+		  s.format("serial%d_iport", uart);
 		  if ((o= options->get_option(s)) == NULL)
 		    {
-		      h= format_string("Use localhost:port for serial line uart%d input (-S)", uart);
+		      h.format("Use localhost:port for serial line uart%d input (-S)", uart);
 		      o= new cl_number_option(this, s, h);
 		      o->init();
 		      o->hide();
 		      options->add(o);
-		      free(h);
 		    }
 		  options->set_value(s, this, (long)iport);
-		  free(s);
 		}
+
 	      if (oport > 0)
 		{
-		  s= format_string("serial%d_oport", uart);
+		  s.format("serial%d_oport", uart);
 		  if ((o= options->get_option(s)) == NULL)
 		    {
-		      h= format_string("Use localhost:port for serial line uart%d output (-S)", uart);
+		      h.format("Use localhost:port for serial line uart%d output (-S)", uart);
 		      o= new cl_number_option(this, s, h);
 		      o->init();
 		      //o->hide();
 		      options->add(o);
-		      free(h);
 		    }
 		  options->set_value(s, this, (long)oport);
-		  free(s);
 		}
+	      
 	    }
 	  break;
 	}
