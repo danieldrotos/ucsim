@@ -103,16 +103,16 @@ AC_ARG_ENABLE(z180-port,
 	      enable_z180_port="yes")
 
 AC_ARG_ENABLE(sm83-port,
-	      AS_HELP_STRING([--enable--port=ARG],
+	      AS_HELP_STRING([--enable-sm83-port=ARG],
 			     [feature opt passed from SDCC]),
 	      ,
 	      enable_sm83_port="yes")
 
-AC_ARG_ENABLE(ez80_z80-port,
-	      AS_HELP_STRING([--enable-ez80_z80-port=ARG],
+AC_ARG_ENABLE(ez80-port,
+	      AS_HELP_STRING([--enable-ez80-port=ARG],
 			     [feature opt passed from SDCC]),
 	      ,
-	      enable_ez80_z80_port="yes")
+	      enable_ez80_port="yes")
 
 AC_ARG_ENABLE(z80n-port,
 	      AS_HELP_STRING([--enable-z80n-port=ARG],
@@ -242,6 +242,7 @@ if test $in_sdcc == "yes" ; then
     def_i8048="no"
     def_i8085="no"
     def_avr="no"
+    def_m6800="no"
     def_m6809="no"
     def_m68hc11="no"
     def_m68hc12="no"
@@ -280,7 +281,7 @@ if test $in_sdcc == "yes" ; then
     if test $enable_sm83_port = "yes"; then
 	def_z80="yes"
     fi
-    if test $enable_ez80_z80_port = "yes"; then
+    if test $enable_ez80_port = "yes"; then
 	def_z80="yes"
     fi
     if test $enable_z80n_port = "yes"; then

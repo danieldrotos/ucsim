@@ -737,7 +737,7 @@ enable_xa51_port
 enable_z80_port
 enable_z180_port
 enable_sm83_port
-enable_ez80_z80_port
+enable_ez80_port
 enable_z80n_port
 enable_r800_port
 enable_tlcs90_port
@@ -1422,9 +1422,8 @@ Optional Features:
   --enable-xa51-port=ARG  feature opt passed from SDCC
   --enable-z80-port=ARG   feature opt passed from SDCC
   --enable-z180-port=ARG  feature opt passed from SDCC
-  --enable--port=ARG      feature opt passed from SDCC
-  --enable-ez80_z80-port=ARG
-                          feature opt passed from SDCC
+  --enable-sm83-port=ARG  feature opt passed from SDCC
+  --enable-ez80-port=ARG  feature opt passed from SDCC
   --enable-z80n-port=ARG  feature opt passed from SDCC
   --enable-r800-port=ARG  feature opt passed from SDCC
   --enable-tlcs90-port=ARG
@@ -3387,12 +3386,12 @@ esac
 fi
 
 
-# Check whether --enable-ez80_z80-port was given.
-if test ${enable_ez80_z80_port+y}
+# Check whether --enable-ez80-port was given.
+if test ${enable_ez80_port+y}
 then :
-  enableval=$enable_ez80_z80_port;
+  enableval=$enable_ez80_port;
 else case e in #(
-  e) enable_ez80_z80_port="yes" ;;
+  e) enable_ez80_port="yes" ;;
 esac
 fi
 
@@ -3589,6 +3588,7 @@ if test $in_sdcc == "yes" ; then
     def_i8048="no"
     def_i8085="no"
     def_avr="no"
+    def_m6800="no"
     def_m6809="no"
     def_m68hc11="no"
     def_m68hc12="no"
@@ -3627,7 +3627,7 @@ if test $in_sdcc == "yes" ; then
     if test $enable_sm83_port = "yes"; then
 	def_z80="yes"
     fi
-    if test $enable_ez80_z80_port = "yes"; then
+    if test $enable_ez80_port = "yes"; then
 	def_z80="yes"
     fi
     if test $enable_z80n_port = "yes"; then
