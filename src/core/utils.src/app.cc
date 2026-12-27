@@ -440,6 +440,7 @@ print_help(const char *name)
      "                  iport=nr  use localhost:nr as server for serial input\n"
      "                  oport=nr  use localhost:nr as server for serial output\n"
      "                  raw       perform non-interactive communication even on tty\n"
+     "                  go        start simulation when server is connected\n"
      "  -t CPU       Type of CPU: 51, C52, 251, etc.\n"
      "  -u hw        Use std console as display for hardware element\n"
      "  -U uartnr    Use std console as terminal for UART id=uartnr\n"
