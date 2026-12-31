@@ -1506,7 +1506,7 @@ int
 cl_z80::inst_out(t_mem code)
 {
   t_addr a= fetch();
-  /*outputs*/io->write(a, regs.raf.A);
+  io->write(a, regs.raf.A);
   //tick(10);
   return(resGO);
 }
@@ -1570,7 +1570,7 @@ int
 cl_z80::inst_in(t_mem code)
 {
   t_addr a= fetch();
-  regs.raf.A= /*inputs*/io->read(a);
+  regs.raf.A= io->read(a);
   //tick(10);
   return(resGO);
 }
