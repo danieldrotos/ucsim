@@ -19,6 +19,12 @@
 - Use input specifier, add parameters to input filename, -i option
   to provide specifiers as option parameters.
 
+- "go" parameter for -S option.
+
+- Timer paripherals in Rabbit simulator.
+
+- Timer, watchdog peripherals in f8 simulator.
+
 
 0.9
 
