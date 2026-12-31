@@ -169,7 +169,7 @@ cl_z80::make_memories(void)
   as->decoders->add(ad);
   ad->activate(0);
 
-  io= new cl_address_space("outputs", 0, 0x10000, 8);
+  io= new cl_address_space("io", 0, 0x10000, 8);
   io->init();
   chip= new cl_chip8("io_chip", 0x10000, 8);
   chip->init();
@@ -179,7 +179,8 @@ cl_z80::make_memories(void)
   io->decoders->add(ad);
   address_spaces->add(io);
   ad->activate(0);
-
+  io->altname= "outputs";
+  
   regs8= new cl_address_space("regs8", 0, 18, 8);
   regs8->init();
   regs8->get_cell(0)->decode((t_mem*)&regs.raf.A);
