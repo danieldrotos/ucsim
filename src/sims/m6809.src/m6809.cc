@@ -42,7 +42,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 
 
 cl_m6809::cl_m6809(class cl_sim *asim):
-  cl_uc(asim)
+  cl_16be(asim)
 {
 }
 
@@ -155,7 +155,8 @@ cl_m6809::mk_hw_elements(void)
 			 false,
 			 true,
 			 "Interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_irq->set_cid('i');
   src_irq->set_ie_value(0);
   src_irq->init();
@@ -169,7 +170,8 @@ cl_m6809::mk_hw_elements(void)
 			  false,
 			  true,
 			  "Fast interrupt request",
-			  0);
+			  0,
+			  NULL);
   src_firq->set_cid('f');
   src_firq->init();
   it_sources->add(src_firq);
@@ -182,7 +184,8 @@ cl_m6809::mk_hw_elements(void)
 			 false,
 			 true,
 			 "Non-maskable interrupt request",
-			 0);
+			 0,
+			 NULL);
   src_nmi->set_cid('n');
   src_nmi->set_nmi(true);
   src_nmi->init();
@@ -2417,7 +2420,7 @@ cl_m6809::accept_it(class it_level *il)
   if (is == src_firq || is == src_nmi)
     reg.CC|= flagF;
   
-  t_addr a= rom->read(is->addr) * 256 + rom->read(is->addr+1);
+  t_addr a= is->isr();
   tick(2);
   vc.rd+= 2;
   PC= a;

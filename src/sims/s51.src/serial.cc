@@ -116,13 +116,13 @@ cl_serial::added_to_uc(void)
 					sfr->get_cell(IE), bmES,
 					sfr->get_cell(SCON), bmTI,
 					0x0023, false, false,
-					"serial transmit", 6));
+					"serial transmit", 6, NULL));
   is->init();
   uc->it_sources->add(is= new cl_it_src(uc, bmES,
 					sfr->get_cell(IE), bmES,
 					sfr->get_cell(SCON), bmRI,
 					0x0023, false, false,
-					"serial receive", 6));
+					"serial receive", 6, NULL));
   is->init();
 }
 

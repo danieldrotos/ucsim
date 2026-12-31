@@ -45,7 +45,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 
 
 cl_rxk_base::cl_rxk_base(class cl_sim *asim):
-  cl_uc(asim)
+  cl_16le(asim)
 {
 }
 
@@ -834,6 +834,12 @@ cl_rxk::inst_unknown(t_mem code)
 {
   cl_uc::inst_unknown(code);
   return resINV_INST;
+}
+
+void
+cl_rxk::do_extra_hw(int cycles)
+{
+  //hw8msg->write(rxkhw_perclk, cycles);
 }
 
 u8_t

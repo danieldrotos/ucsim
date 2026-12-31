@@ -50,7 +50,7 @@ cl_flag20_op::write(t_mem val)
  */
 
 cl_i8020::cl_i8020(class cl_sim *asim):
-  cl_uc(asim)
+  cl_16le(asim)
 {
   PCmask= 0xfff;
   ram_size= 64;
@@ -64,7 +64,7 @@ cl_i8020::cl_i8020(class cl_sim *asim):
 cl_i8020::cl_i8020(class cl_sim *asim,
 		   unsigned int rom_siz,
 		   unsigned int ram_siz):
-  cl_uc(asim)
+  cl_16le(asim)
 {
   PCmask= 0xfff;
   ram_size= ram_siz;
@@ -741,8 +741,8 @@ cl_i8022::make_irq_sources(void)
       false, //clr
       false, // indirect
       "External", // name
-      1 // poll_priority
-      ));
+      1, // poll_priority
+      NULL));
   is->init();
   is->src_value= 0; // External is low level
 
@@ -756,7 +756,8 @@ cl_i8022::make_irq_sources(void)
       true, //clr
       false, // indirect
       "Timer", // name
-      2 // poll_priority
+      2, // poll_priority
+      NULL
       ));
   is->init();
 }

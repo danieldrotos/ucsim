@@ -117,6 +117,7 @@ class cl_hw: public cl_guiobj
                       void * /*params*/) {}
   virtual void inform_partners(enum hw_event he, void *params);
   virtual void touch(void);
+  virtual int  priority_of(class cl_it_src *is) { return 0; }
   
   virtual void make_io(void);
   virtual void new_io(class cl_f *f_in, class cl_f *f_out);

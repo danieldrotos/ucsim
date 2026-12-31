@@ -33,6 +33,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include "glob.h"
 #include "decode.h"
 
+
 #ifdef WORDS_BIGENDIAN
 #define REGPAIR(N,N16,NH,NL) union			\
 		      {				\
@@ -115,7 +116,7 @@ enum {
 /*
  * Base of f8 processor
  */
-class cl_f8: public cl_uc
+class cl_f8: public cl_16le
 {
 public:
   REGPAIR(rpX, X, XH, XL); class cl_cell8 cXH, cXL; class cl_cell16 cX;

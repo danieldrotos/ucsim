@@ -84,7 +84,7 @@ cl_sp::write(t_mem val)
  */
 
 cl_stm8::cl_stm8(struct cpu_entry *IType, class cl_sim *asim):
-  cl_uc(asim)
+  cl_16le(asim)
 {
   type= IType;
   PCmask = 0xffffff; // The STM8 has a 24-bit program counter.
@@ -112,7 +112,9 @@ cl_stm8::init(void)
 			  (cl_memory_cell*)NULL, (t_mem)0,
 			  (t_addr)0x8004,
 			  false, false,
-			  "trap", 0);
+			  "trap",
+			  0,
+			  NULL);
   trap_src->init();
   return(0);
 }

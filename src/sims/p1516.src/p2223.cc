@@ -28,6 +28,8 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 #include <ctype.h>
 #include <stdlib.h>
 
+#include "globals.h"
+
 #include "glob.h"
 #include "pmon.h"
 
@@ -108,6 +110,20 @@ CLP2::init(void)
 {
   cl_p1516::init();
 
+  int idx;
+  class cl_hw *s;
+  s= get_hw("simif", 0, &idx);
+  if (s != 0)
+    {
+      application->options->set_value("simif_memory",
+				      application,
+				      "rom");
+      application->options->set_value("simif_address",
+				      application,
+				      "0xffff");
+      s->init();
+    }
+  
   //dbg_reg= false;
   class cl_memory_chip *chip= rom_chip;
   t_addr a;

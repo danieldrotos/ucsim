@@ -536,7 +536,7 @@ cl_bitsfr::write(t_mem val)
  */
 
 cl_51core::cl_51core(struct cpu_entry *Itype, class cl_sim *asim):
-  cl_uc(asim)
+  cl_16le(asim)
 {
   type= Itype;
 
@@ -1821,7 +1821,7 @@ cl_51core::do_interrupt(void)
 	  is->enabled() &&
 	  is->pending())
 	{
-	  int pr= priority_of(is->ie_mask);
+	  int pr= is->priority();//_of(is->ie_mask);
 	  if (il->level >= 0 &&
 	      pr <= il->level)
 	    continue;

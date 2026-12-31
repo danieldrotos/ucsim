@@ -600,12 +600,14 @@ cl_saf_flash::registration(void)
 					cr1r,0x02,
 					iapsr,0x04,
 					0x8008+24*4, false, false,
-					"FLASH_EOP", 20*20+0));
+					"FLASH_EOP", 20*20+0,
+					NULL));
   uc->it_sources->add(is= new cl_it_src(uc, 24,
 					cr1r,0x02,
 					iapsr,0x01,
 					0x8008+24*4, false, false,
-					"FLASH_RO", 20*20+1));
+					"FLASH_RO", 20*20+1,
+					NULL));
   is->init();
 
   class cl_iapsr_op *o= new cl_iapsr_op(iapsr);
@@ -636,12 +638,16 @@ cl_l_flash::registration(void)
 					cr1r,0x02,
 					iapsr,0x04,
 					0x8008+1*4, false, false,
-					"FLASH_EOP", 20*20+0));
+					"FLASH_EOP",
+					20*20+0,
+					NULL));
   uc->it_sources->add(is= new cl_it_src(uc, 1,
 					cr1r,0x02,
 					iapsr,0x01,
 					0x8008+1*4, false, false,
-					"FLASH_RO", 20*20+1));
+					"FLASH_RO",
+					20*20+1,
+					NULL));
   is->init();
 }
 

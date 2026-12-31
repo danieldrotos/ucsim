@@ -96,6 +96,8 @@ cl_serial_hw::init(void)
   cs.format("serial%d_raw", id);
   serial_raw_option= new cl_optref(this, cs.c_str());
   serial_raw_option->get_value(&is_raw);
+  cs.format("serial%d_go", id);
+  serial_go_option= new cl_optref(this, cs.c_str());
   
   cs.format("serial%d_port", id);
   serial_port_option= new cl_optref(this, cs.c_str());
@@ -462,9 +464,7 @@ cl_serial_hw::conf_op(cl_memory_cell *cell, t_addr addr, t_mem *val)
       break;
     case serconf_check_often:
       if (val)
-	{
-	  cell->set(*val?1:0);
-	}
+	cell->set(*val?1:0);
       break;
     case serconf_escape:
       if (val)
@@ -641,10 +641,10 @@ bool
 cl_serial_hw::proc_input(void)
 {
   int c;
-  char esc= (char)cfg_get(serconf_escape);
+  //char esc= (char)cfg_get(serconf_escape);
   class cl_f *fin, *fout;
-  int flw= cfg_get(serconf_flowctrl);
-  int able= cfg_get(serconf_able_receive);
+  //int flw= cfg_get(serconf_flowctrl);
+  //int able= cfg_get(serconf_able_receive);
 
   fin= io->get_fin();
   fout= io->get_fout();
@@ -894,14 +894,20 @@ int
 cl_serial_listener::proc_input(class cl_cmdset *cmdset)
 {
   class cl_f *i, *o;
-  bool raw= false;
+  //bool raw= false;
 
-  serial_hw->serial_raw_option->get_value(&raw);
+  //serial_hw->serial_raw_option->get_value(&raw);
   switch (sl_for)
     {
     case sl_io:
       srv_accept(fin, &i, &o);
       serial_hw->new_io(i, o);
+      {
+	bool is_go= false;
+	serial_hw->serial_go_option->get_value(&is_go);
+	if (is_go)
+	  application->sim->start(NULL, -1);
+      }
       break;
     case sl_i:
       srv_accept(fin, &i, NULL);

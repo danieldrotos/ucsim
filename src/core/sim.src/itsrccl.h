@@ -42,14 +42,15 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 
 class cl_it_src: public /*cl_base*/cl_hw
 {
- private:
-  class cl_uc *uc;
+private:
+  //class cl_uc *uc;
   bool nmi;
- protected:
+protected:
   class cl_memory_cell *ie_cell;
   class cl_memory_cell *src_cell;
   class cl_it_src *parent; // slave will pass request to this
 public:
+  class cl_hw *periph; // peripheral of source
   int poll_priority;
   int    nuof;	   // Number of IT to check priority
   int    cid;	   // identification character
@@ -57,11 +58,10 @@ public:
   t_mem  ie_value; // Enabled when masked cell equals to this
   t_mem  src_mask; // Mask of source bit in src_reg
   t_mem  src_value;// Requested when masked cell equals to this
-  t_addr addr;     // Address of service routine
+  t_addr addr;     // Address info of service routine
   bool   clr_bit;  // Request bit must be cleared when IT accepted
   bool   active;   // Acceptance can be disabled
   bool   indirect; // address comes from a vector table from `addr'
-  
   cl_it_src(cl_uc  *Iuc,
 	    int    Inuof,
 	    class  cl_memory_cell *Iie_cell,
@@ -72,9 +72,11 @@ public:
 	    bool   Iclr_bit,
 	    bool   Iindirect,
 	    const  char *Iname,
-	    int    apoll_priority);
+	    int    apoll_priority,
+	    class cl_hw *aperiph);
   virtual ~cl_it_src(void);
   virtual int init(void);
+  virtual t_addr isr(void); // produce addr of ISR
   virtual void set_ie_value(t_mem iv) { ie_value= iv; }
   virtual void set_src_value(t_mem sv) { src_value= sv; }
   virtual void set_cid(int acid) { cid= acid; }
@@ -94,7 +96,8 @@ public:
   virtual bool pending(void);
   virtual void request(void);
   virtual void clear(void);
-
+  virtual int  priority(void);
+  
   virtual void write(class cl_memory_cell *cell, t_mem *val);
   virtual t_mem read(class cl_memory_cell *cell);
 };

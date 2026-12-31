@@ -515,7 +515,8 @@ cl_tim1_saf::init(void)
 					regs[idx.sr1], uif,
 					0x8008+11*4, false, false,
 					"timer1 update",
-					30*10+1));
+					30*10+1,
+					NULL));
   is->init();
   return 0;
 }
@@ -571,7 +572,8 @@ cl_tim1_all::init(void)
 					regs[idx.sr1], uif,
 					0x8008+23*4, false, false,
 					"timer1 update",
-					30*10+1));
+					30*10+1,
+					NULL));
   is->init();
   return 0;
 }
@@ -647,7 +649,8 @@ cl_tim2_saf_a::init(void)
 					regs[idx.sr1], uif,
 					0x8008+13*4, false, false,
 					"timer2 update",
-					30*10+2));
+					30*10+2,
+					NULL));
   is->init();
   return 0;
 }
@@ -706,7 +709,8 @@ cl_tim2_saf_b::init(void)
 					regs[idx.sr1], uif,
 					0x8008+13*4, false, false,
 					"timer2 update",
-					30*10+2));
+					30*10+2,
+					NULL));
   is->init();
   return 0;
 }
@@ -764,7 +768,8 @@ cl_tim2_all::init(void)
 					regs[idx.sr1], uif,
 					0x8008+19*4, false, false,
 					"timer2 update",
-					30*10+2));
+					30*10+2,
+					NULL));
   is->init();
   return 0;
 }
@@ -822,7 +827,8 @@ cl_tim2_l101::init(void)
 					regs[idx.sr1], uif,
 					0x8008+19*4, false, false,
 					"timer2 update",
-					30*10+2));
+					30*10+2,
+					NULL));
   is->init();
   return 0;
 }
@@ -883,7 +889,8 @@ cl_tim3_saf::init(void)
 					regs[idx.sr1], uif,
 					0x8008+15*4, false, false,
 					"timer3 update",
-					30*10+3));
+					30*10+3,
+					NULL));
   is->init();
   return 0;
 }
@@ -941,7 +948,8 @@ cl_tim3_all::init(void)
 					regs[idx.sr1], uif,
 					0x8008+21*4, false, false,
 					"timer3 update",
-					30*10+3));
+					30*10+3,
+					NULL));
   is->init();
   return 0;
 }
@@ -999,7 +1007,8 @@ cl_tim3_l101::init(void)
 					regs[idx.sr1], uif,
 					0x8008+21*4, false, false,
 					"timer3 update",
-					30*10+3));
+					30*10+3,
+					NULL));
   is->init();
   return 0;
 }
@@ -1060,7 +1069,8 @@ cl_tim5_saf::init(void)
 					regs[idx.sr1], uif,
 					0x8008+13*4, false, false,
 					"timer5 update",
-					30*10+5));
+					30*10+5,
+					NULL));
   is->init();
   return 0;
 }
@@ -1118,7 +1128,8 @@ cl_tim5_all::init(void)
 					regs[idx.sr1], uif,
 					0x8008+27*4, false, false,
 					"timer5 update",
-					30*10+5));
+					30*10+5,
+					NULL));
   is->init();
   return 0;
 }
@@ -1195,7 +1206,8 @@ cl_tim4_saf_a::init(void)
 					regs[idx.sr1], uif,
 					0x8008+23*4, false, false,
 					"timer4 update",
-					30*10+4));
+					30*10+4,
+					NULL));
   is->init();
   return 0;
 }
@@ -1254,7 +1266,8 @@ cl_tim4_saf_b::init(void)
 					regs[idx.sr1], uif,
 					0x8008+23*4, false, false,
 					"timer4 update",
-					30*10+4));
+					30*10+4,
+					NULL));
   is->init();
   return 0;
 }
@@ -1313,7 +1326,8 @@ cl_tim4_all::init(void)
 					regs[idx.sr1], uif,
 					0x8008+25*4, false, false,
 					"timer4 update",
-					30*10+4));
+					30*10+4,
+					NULL));
   is->init();
   return 0;
 }
@@ -1372,7 +1386,8 @@ cl_tim4_l101::init(void)
 					regs[idx.sr1], uif,
 					0x8008+25*4, false, false,
 					"timer4 update",
-					30*10+4));
+					30*10+4,
+					NULL));
   is->init();
   return 0;
 }
@@ -1433,7 +1448,8 @@ cl_tim6_saf::init(void)
 					regs[idx.sr1], uif,
 					0x8008+23*4, false, false,
 					"timer6 update",
-					30*10+6));
+					30*10+6,
+					NULL));
   is->init();
   return 0;
 }

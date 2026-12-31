@@ -67,6 +67,7 @@ protected:
   class cl_optref *serial_oport_option;
   class cl_optref *serial_ifirst_option;
   class cl_optref *serial_raw_option;
+  class cl_optref *serial_go_option;
   class cl_serial_listener *listener_io, *listener_i, *listener_o;
   //class cl_hw_io *io;
   char input;

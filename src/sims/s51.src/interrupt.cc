@@ -41,7 +41,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 
 
 cl_interrupt::cl_interrupt(class cl_uc *auc):
-  cl_hw(auc, HW_INTERRUPT, 0, "irq")
+  cl_itctr/*hw*/(auc, /*HW_INTERRUPT,*/ 0, "irq")
 {
   was_reti= false;
 }
@@ -74,13 +74,13 @@ cl_interrupt::added_to_uc(void)
 					sfr->get_cell(IE), bmEX0,
 					sfr->get_cell(TCON), bmIE0,
 					0x0003, true, false,
-					"external #0", 1));
+					"external #0", 1, NULL));
   is->init();
   uc->it_sources->add(is= new cl_it_src(uc, bmEX1,
 					sfr->get_cell(IE), bmEX1,
 					sfr->get_cell(TCON), bmIE1,
 					0x0013, true, false,
-					"external #1", 3));
+					"external #1", 3, NULL));
   is->init();
 }
 
@@ -144,45 +144,6 @@ cl_interrupt::happen(class cl_hw *where, enum hw_event he, void *params)
       bit_INT0= p3n & bm_INT0;
       bit_INT1= p3n & bm_INT1;
     }
-}
-
-
-void
-cl_interrupt::print_info(class cl_console_base *con)
-{
-  //int ie= sfr->get(IE);
-  int i;
-
-  con->dd_printf("Interrupts are %s. Interrupt sources:\n",
-		 (uc->it_enabled())?"enabled":"disabled");
-  con->dd_printf("  Handler  En  Pr Req Act Name\n");
-  for (i= 0; i < uc->it_sources->count; i++)
-    {
-      class cl_it_src *is= (class cl_it_src *)(uc->it_sources->at(i));
-      con->dd_printf("  0x%06x", AU(is->addr));
-      con->dd_printf(" %-3s", (is->enabled())?"en":"dis");
-      con->dd_printf(" %2d", uc->priority_of(is->ie_mask));
-      con->dd_printf(" %-3s", (is->pending())?"YES":"no");
-      con->dd_printf(" %-3s", (is->active)?"act":"no");
-      con->dd_printf(" %s", object_name(is));
-      con->dd_printf("\n");
-    }
-  con->dd_printf("Active interrupt service(s):\n");
-  con->dd_printf("  Pr Handler  PC       Source\n");
-  for (i= 0; i < uc->it_levels->count; i++)
-    {
-      class it_level *il= (class it_level *)(uc->it_levels->at(i));
-      if (il->level >= 0)
-	{
-	  con->dd_printf("  %2d", il->level);
-	  con->dd_printf(" 0x%06x", AU(il->addr));
-	  con->dd_printf(" 0x%06x", AU(il->PC));
-	  con->dd_printf(" %s", (il->source)?(object_name(il->source)):
-			 "nothing");
-	  con->dd_printf("\n");
-	}
-    }
-  //print_cfg_info(con);
 }
 
 
