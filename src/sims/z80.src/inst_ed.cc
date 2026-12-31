@@ -85,7 +85,7 @@ int  cl_z80::inst_ed_(t_mem code)
   switch(code)
     {
     case 0x40: // IN B,(C)
-      regs.bc.h= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.bc.h= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.bc.h)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -93,7 +93,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x41: // OUT (C),B
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.bc.h);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.bc.h);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -142,7 +142,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x48: // IN C,(C)
-      regs.bc.l= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.bc.l= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.bc.l)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -150,7 +150,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x49: // OUT (C),C
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.bc.l);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.bc.l);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -187,7 +187,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x50: // IN D,(C)
-      regs.de.h= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.de.h= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.de.h)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -195,7 +195,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x51: // OUT (C),D
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.de.h);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.de.h);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -227,7 +227,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x58: // IN E,(C)
-      regs.de.l= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.de.l= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.de.l)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -235,7 +235,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x59: // OUT (C),E
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.de.l);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.de.l);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -273,7 +273,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x60: // IN H,(C)
-      regs.hl.h= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.hl.h= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.hl.h)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -281,7 +281,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x61: // OUT (C),H
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.hl.h);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.hl.h);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -313,7 +313,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x68: // IN L,(C)
-      regs.hl.l= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.hl.l= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.hl.l)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -321,7 +321,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x69: // OUT (C),L
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.hl.l);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.hl.l);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -353,7 +353,7 @@ int  cl_z80::inst_ed_(t_mem code)
 
     case 0x70: // IN (C)  set flags only (TSTI)
       {
-        u8_t x= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+        u8_t x= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
         regs.raf.F &= ~(BIT_N | BIT_P);
         if (parity(x)) regs.raf.F |= BIT_P;
         vc.rd++;
@@ -362,7 +362,7 @@ int  cl_z80::inst_ed_(t_mem code)
       }
       
     case 0x71: //  OUT (C),0
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, 0);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, 0);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -380,7 +380,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0x78: // IN A,(C)
-      regs.raf.A= inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
+      regs.raf.A= /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l);
       regs.raf.F &= ~(BIT_N | BIT_P);
       if (parity(regs.raf.A)) regs.raf.F |= BIT_P;
       vc.rd++;
@@ -388,7 +388,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
       
     case 0x79: // OUT (C),A
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.raf.A);
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, regs.raf.A);
       vc.wr++;
       //tick(11);
       return(resGO);
@@ -436,7 +436,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0xA2: // INI
-      this->store1(regs.HL, inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
+      this->store1(regs.HL, /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
       vc.rd++;
       vc.wr++;
       if (type->type==CPU_Z80N)
@@ -451,7 +451,7 @@ int  cl_z80::inst_ed_(t_mem code)
 
     case 0xA3: // OUTI
       regs.bc.h--;
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.h, this->get1(regs.HL));
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.h, this->get1(regs.HL));
       vc.wr++;
       vc.rd++;
       SET_Z(regs.bc.h);
@@ -491,7 +491,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
 
     case 0xAA: // IND
-      this->store1(regs.HL, inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
+      this->store1(regs.HL, /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
       vc.rd++;
       vc.wr++;
       if (type->type==CPU_Z80N)
@@ -505,7 +505,7 @@ int  cl_z80::inst_ed_(t_mem code)
       return(resGO);
     case 0xAB: // OUTD
       regs.bc.h--;
-      outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, this->get1(regs.HL));
+      /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, this->get1(regs.HL));
       vc.rd++;
       vc.wr++;
       if (type->type==CPU_Z80N)
@@ -573,7 +573,7 @@ int  cl_z80::inst_ed_(t_mem code)
 
     case 0xB2: // INIR
       //do {
-        this->store1(regs.HL, inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
+      this->store1(regs.HL, /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
         vc.rd++;
         vc.wr++;
         if (type->type==CPU_Z80N)
@@ -597,7 +597,7 @@ int  cl_z80::inst_ed_(t_mem code)
     case 0xB3: // OTIR
       //do {
         regs.bc.h--;
-        outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.h, this->get1(regs.HL));
+        /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.h, this->get1(regs.HL));
         vc.wr++;
         vc.rd++;
         SET_Z(regs.bc.h);
@@ -669,7 +669,7 @@ int  cl_z80::inst_ed_(t_mem code)
       }
     case 0xBA: // INDR
       //do {
-        this->store1(regs.HL, inputs->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
+      this->store1(regs.HL, /*inputs*/io->read((type->type==CPU_Z80N)?regs.BC:regs.bc.l));
         vc.rd++;
         vc.wr++;
         if (type->type==CPU_Z80N)
@@ -693,7 +693,7 @@ int  cl_z80::inst_ed_(t_mem code)
     case 0xBB: // OTDR
       //do {
         regs.bc.h--;
-        outputs->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, this->get1(regs.HL));
+        /*outputs*/io->write((type->type==CPU_Z80N)?regs.BC:regs.bc.l, this->get1(regs.HL));
         vc.rd++;
         vc.wr++;
         if (type->type==CPU_Z80N)

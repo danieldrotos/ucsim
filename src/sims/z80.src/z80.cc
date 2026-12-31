@@ -201,8 +201,8 @@ cl_z80::make_memories(void)
   address_spaces->add(io);
   ad->activate(0);
 
-  inputs= io;
-  outputs= io;
+  //inputs= io;
+  //outputs= io;
   
   regs8= new cl_address_space("regs8", 0, 18, 8);
   regs8->init();
@@ -919,7 +919,7 @@ bool cl_z80::inst_z80n(t_mem code, int *ret)
 	break;
       }
     case 0x90: // outinb
-      outputs->write(regs.BC, this->get1(regs.HL));
+      /*outputs*/io->write(regs.BC, this->get1(regs.HL));
       vc.wr++;
       vc.rd++;
       SET_Z(regs.bc.h);
@@ -980,13 +980,13 @@ bool cl_z80::inst_z80n(t_mem code, int *ret)
 	break;
       }
     case 0x91: // nextreg $rr,$nn
-      outputs->write(0x243b, fetch());
-      outputs->write(0x253b, fetch());
+      /*outputs*/io->write(0x243b, fetch());
+      /*outputs*/io->write(0x253b, fetch());
       vc.wr+= 2;
       break;
     case 0x92: // nextreg $rr,a
-      outputs->write(0x243b, fetch());
-      outputs->write(0x253b, regs.raf.A);
+      /*outputs*/io->write(0x243b, fetch());
+      /*outputs*/io->write(0x253b, regs.raf.A);
       vc.wr+= 2;
       break;
     case 0x93: // pixeldn
@@ -1040,7 +1040,7 @@ bool cl_z80::inst_z80n(t_mem code, int *ret)
       regs.DE= (regs.DE << (regs.bc.h&15)) | (regs.DE >> (16-(regs.bc.h&15)));
       break;
     case 0x98: // jp (c)
-      PC= (PC&0xc000) + (inputs->read(regs.BC)<<6);
+      PC= (PC&0xc000) + (/*inputs*/io->read(regs.BC)<<6);
       break;
     default: return false;
     }
@@ -1142,12 +1142,12 @@ t_mem       cl_z80::peek1 ( void ) {
 
 u8_t  cl_z80:: in_byte( u16_t ioaddr )
 {
-  return inputs->read(ioaddr);
+  return /*inputs*/io->read(ioaddr);
 }
 
 void        cl_z80::out_byte( u16_t ioaddr, u8_t io_val )
 {
-  outputs->write(ioaddr, io_val);
+  /*outputs*/io->write(ioaddr, io_val);
   return;
 }
 

@@ -47,8 +47,8 @@ public:
   struct t_regs regs;
   class cl_address_space *regs8;
   class cl_address_space *regs16;
-  class cl_address_space *inputs;
-  class cl_address_space *outputs;
+  //class cl_address_space *inputs;
+  //class cl_address_space *outputs;
   class cl_address_space *io;
   class cl_sp_limit_opt *sp_limit_opt;
   t_addr sp_limit;
