@@ -105,7 +105,7 @@ cl_gb80::id_string(void)
 void
 cl_gb80::mk_hw_elements(void)
 {
-  cl_uc::mk_hw_elements();
+  cl_z80::mk_hw_elements();
 }
 
 void
